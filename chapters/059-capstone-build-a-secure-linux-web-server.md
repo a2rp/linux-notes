@@ -111,6 +111,23 @@ A reasonable completed design records a supported distro and web server from off
 
 Exact package names, service names, file locations, and firewall commands depend on the distribution and chosen server. The project is complete only when the local documentation, test results, and rollback procedure are recorded.
 
+## Hands-on challenge and sample answer
+
+For a disposable VM, complete the verification checklist above and write a short evidence report. Confirm the web service responds from the intended lab client, check its listening address, review recent logs, create a backup, and restore the site into a separate directory. Do not expose the VM publicly during this exercise.
+
+### Sample answer
+
+- I used a supported Linux release in a disposable VM and noted the version.
+- The web service runs as its packaged unprivileged account.
+- ss output shows only the intended private interface and port.
+- The lab firewall permits only the test client; the VM is not publicly exposed.
+- curl from the authorized client returns the expected page.
+- Recent service logs show the request; any private fields are redacted.
+- A timestamped backup is stored outside the VM's primary disk.
+- The archive was restored to a separate path and compared with the source.
+- I recorded the update process, service verification, and snapshot/configuration rollback steps.
+
+Exact output and commands depend on distribution, server, and network design. Keep the exercise evidence and credentials private.
 ## Key takeaways
 
 - Build a secure server in stages and verify each boundary.
@@ -126,3 +143,4 @@ Exact package names, service names, file locations, and firewall commands depend
 - [Ubuntu Server documentation](https://documentation.ubuntu.com/server/)
 - [Red Hat Enterprise Linux documentation](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/)
 - [CIS Benchmarks](https://www.cisecurity.org/cis-benchmarks)
+
